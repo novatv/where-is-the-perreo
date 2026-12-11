@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is the Perreo? · Fiesta de reggaeton</title>
+<meta name="description" content="Where is the Perreo? La fiesta de reggaeton, dembow y perreo hasta que cierren. Próximas fechas, entradas y guestlist.">
+<meta property="og:title" content="Where is the Perreo?">
+<meta property="og:description" content="Reggaeton, dembow y perreo hasta que cierren.">
+<meta property="og:image" content="assets/logo-circulo.webp">
+<meta name="theme-color" content="#f0eee9">
+<link rel="icon" href="assets/logo-circulo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff2d9b; --pink-d:#e01a84; --ink:#0b0709; --paper:#fff6ea; --white:#fff; --cloud:#f0eee9;
+    --chrome:linear-gradient(180deg,#ffffff 0%,#d9dde3 38%,#8a929c 50%,#eef1f4 62%,#b9c0c8 100%);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --display:Anton,Impact,"Arial Narrow",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cloud);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--ink);color:var(--pink)}
+  .wrap{width:min(1240px,92vw);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+  .dark :focus-visible,dialog :focus-visible{outline-color:var(--pink)}
+
+  /* NAV: isla negra flotante */
+  nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+  nav .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ink);color:var(--white);border-radius:999px;padding:8px 8px 8px 22px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+  nav.solid .bar{box-shadow:0 12px 40px rgba(11,7,9,.35)}
+  nav .word{font-family:var(--display);font-size:1.2rem;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+  nav .word b{color:var(--pink);font-weight:400}
+  nav ul{display:flex;gap:30px;list-style:none;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  nav ul a{opacity:.7;transition:opacity .3s var(--ease)}
+  nav ul a:hover{opacity:1}
+  .navr{display:flex;align-items:center;gap:10px}
+  .lang{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px}
+  .lang button{background:none;border:0;color:rgba(255,255,255,.6);font:700 .7rem Archivo,sans-serif;letter-spacing:.12em;padding:.45em .75em;border-radius:999px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+  .lang button[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:1.05em 1.9em;border-radius:999px;border:0;font:800 .8rem Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .5s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+  .btn .arr{transition:transform .5s var(--ease)}
+  .btn:hover{transform:translateY(-2px) rotate(-1deg)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn-ink{background:var(--ink);color:var(--white)}
+  .btn-pink{background:var(--pink);color:var(--ink)}
+  .btn-pink:hover{background:#ff52ae}
+  .btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+  nav .btn{padding:.8em 1.3em;font-size:.72rem}
+
+  /* HERO: cartel */
+  .hero{position:relative;min-height:100svh;padding:120px 0 60px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  .hero .top{display:flex;justify-content:space-between;gap:20px;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:2vh}
+  .mega{font-family:var(--display);text-transform:uppercase;line-height:.84;letter-spacing:-.01em;font-size:clamp(4.4rem,17.5vw,17rem)}
+  .mega span{display:block;overflow:hidden}
+  .mega span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+  .mega span:nth-child(2) i{animation-delay:.12s}
+  .mega span:nth-child(3) i{animation-delay:.24s}
+  .mega .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  @keyframes up{to{transform:none}}
+  .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:4vh;flex-wrap:wrap}
+  .hero .sub{max-width:420px;font-size:1.15rem;font-weight:500}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .sticker{position:absolute;right:5vw;top:15vh;width:min(330px,34vw);background:var(--ink);border-radius:28px;padding:18px;transform:rotate(8deg);box-shadow:0 24px 50px rgba(11,7,9,.35);opacity:0;animation:slap .9s var(--ease) .5s forwards}
+  .sticker img{border-radius:16px}
+  @keyframes slap{from{opacity:0;transform:rotate(24deg) scale(1.3)}to{opacity:1;transform:rotate(8deg)}}
+
+  /* CINTA */
+  .tape{background:var(--ink);color:var(--pink);transform:rotate(-2.2deg);margin:0 -3vw;overflow:hidden;position:relative;z-index:2}
+  .tape .track{display:flex;width:max-content;animation:slide 40s linear infinite}
+  .tape span{font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.6rem);text-transform:uppercase;padding:.3em 0;white-space:nowrap}
+  .tape span::after{content:"✦";margin:0 .7em;color:var(--white);font-size:.6em;vertical-align:middle}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:140px 0;position:relative}
+  .dark{background:var(--ink);color:var(--white)}
+  .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;border:2px solid currentColor;border-radius:999px;padding:.45em 1em}
+  h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;font-size:clamp(3.2rem,9vw,8.5rem);margin:.25em 0 .35em}
+  h2 em{font-style:normal;color:var(--pink)}
+  .on-pink h2 em{color:var(--pink)}
+  .dark h2 em{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mega span:nth-child(3) i{color:var(--pink)}
+  .lead{max-width:560px;font-size:1.15rem;opacity:.82}
+
+  /* LA FIESTA */
+  #fiesta{padding-top:170px;margin-top:-40px}
+  .about{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:end}
+  .about .round{width:100%;max-width:340px;justify-self:end;mix-blend-mode:screen;transform:rotate(-6deg)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:90px}
+  .pill{border-radius:24px;padding:34px 30px 38px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .6s var(--ease)}
+  .pill:nth-child(1){background:var(--pink);color:var(--ink);transform:rotate(-1.5deg)}
+  .pill:nth-child(2){background:var(--white);color:var(--ink);transform:rotate(1deg)}
+  .pill:nth-child(3){background:var(--chrome);color:var(--ink);transform:rotate(-.5deg)}
+  .pill:hover{transform:rotate(0) translateY(-6px)}
+  .pill .n{font-family:var(--display);font-size:3.4rem;line-height:1}
+  .pill b{display:block;font-family:var(--display);font-weight:400;font-size:2.2rem;text-transform:uppercase;line-height:1;margin-bottom:10px}
+  .pill p{font-size:.98rem}
+
+  /* AGENDA: entradas tipo ticket */
+  .events{margin-top:50px;display:grid;gap:18px}
+  .ev{position:relative;display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:28px;background:var(--white);box-shadow:0 1px 0 rgba(11,7,9,.06),0 18px 40px -24px rgba(11,7,9,.35);color:var(--ink);border-radius:22px;padding:22px 30px 22px 0;transition:transform .6s var(--ease)}
+  .ev:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .ev .d{font-family:var(--display);text-transform:uppercase;text-align:center;line-height:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-right:2px dashed rgba(11,7,9,.25);padding:4px 0}
+  .ev .d big{display:block;font-size:3.4rem}
+  .ev .d{font-size:.95rem}
+  .ev::before,.ev::after{content:"";position:absolute;left:119px;width:22px;height:22px;border-radius:50%;background:var(--cloud)}
+  .ev::before{top:-11px}.ev::after{bottom:-11px}
+  .ev-main{display:flex;align-items:center;gap:22px}
+  .ev-img{width:86px;height:108px;object-fit:cover;border-radius:12px;flex:none}
+  .ev-img.is-logo{object-fit:contain;background:var(--white);padding:12px 8px}
+  .ev h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:2rem;line-height:1}
+  .ev p{font-size:.95rem;opacity:.75;margin-top:4px}
+  .ev .ev-h{opacity:1;font-weight:800;letter-spacing:.12em;font-size:.8rem}
+  .ev .btn{background:var(--ink);color:var(--white)}
+  .soon{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--white);border-radius:22px;padding:34px}
+  .soon h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:2.2rem}
+  .soon .btn{background:var(--ink);color:var(--white);box-shadow:none}
+
+  /* LISTA */
+  .join{text-align:center;overflow:hidden}
+  .join .lead{margin:0 auto 40px}
+  .join h2{font-size:clamp(3.4rem,11vw,10rem)}
+  .rules{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:50px}
+  .rules span{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.6em 1.1em}
+
+  footer{padding:70px 0 40px}
+  footer .big{font-family:var(--display);text-transform:uppercase;font-size:clamp(3rem,12vw,11rem);line-height:.85;letter-spacing:-.01em}
+  footer .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:40px;padding-top:22px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  footer .social{display:flex;gap:28px}
+  footer .social a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* GUESTLIST */
+  .gl-fab{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--ink);color:var(--white);border:0;border-radius:999px;padding:1em 1.5em;font:800 .76rem Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 0 0 2px var(--pink),0 12px 30px rgba(11,7,9,.35);transform:translateY(120px) rotate(-4deg);transition:transform .7s var(--ease)}
+  .gl-fab.show{transform:rotate(-4deg)}
+  .gl-fab:hover{transform:rotate(0) scale(1.04)}
+  dialog{margin:auto;width:min(460px,92vw);background:var(--paper);color:var(--ink);border:0;border-radius:26px;padding:36px 30px 28px;opacity:0;transform:translateY(24px) rotate(-1deg);transition:opacity .5s var(--ease),transform .5s var(--ease),overlay .5s allow-discrete,display .5s allow-discrete}
+  dialog[open]{opacity:1;transform:none}
+  @starting-style{dialog[open]{opacity:0;transform:translateY(24px) rotate(-1deg)}}
+  dialog::backdrop{background:rgba(11,7,9,.6);backdrop-filter:blur(4px)}
+  dialog .label{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--pink-d)}
+  dialog h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:2.4rem;line-height:.95;margin:.25em 0 .7em}
+  dialog label{display:block;margin-bottom:14px}
+  dialog label span{display:block;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+  dialog input,dialog select{width:100%;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:.8em 1em;font:500 1rem Archivo,sans-serif}
+  dialog input:focus,dialog select:focus{outline:none;border-color:var(--pink-d);box-shadow:0 0 0 3px rgba(255,45,155,.25)}
+  dialog .two{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+  dialog .btn{width:100%;margin-top:8px;background:var(--pink);color:var(--ink)}
+  dialog .btn:disabled{opacity:.6;cursor:wait}
+  .gl-x{position:absolute;top:16px;right:18px;background:none;border:0;color:var(--ink);cursor:pointer}
+  .gl-ok{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--white);font-weight:500;font-size:.92rem;text-align:center}
+  .gl-ok.err{background:#b3261e}
+  dialog.sent .gl-ok{display:block}
+  .gl-note{font-size:.76rem;opacity:.65;margin-top:14px;text-align:center}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  .pill.reveal.in:nth-child(1){transform:rotate(-1.5deg)}
+  .pill.reveal.in:nth-child(2){transform:rotate(1deg)}
+  .pill.reveal.in:nth-child(3){transform:rotate(-.5deg)}
+  .pill.reveal.in:hover{transform:rotate(0) translateY(-6px)}
+
+  @media (max-width:900px){
+    nav ul,.hide-sm{display:none}
+    nav .bar{padding-left:16px}
+    .sticker{position:relative;right:auto;top:auto;width:62vw;max-width:280px;margin:0 0 28px auto}
+    .hero{padding-top:100px}
+    .hero .top span:nth-child(2){display:none}
+    .about{grid-template-columns:1fr}
+    .about .round{justify-self:start;max-width:260px}
+    .pillars{grid-template-columns:1fr}
+    .pill{min-height:0;gap:30px}
+    .ev{grid-template-columns:92px 1fr;padding:20px 20px 20px 0;gap:18px}
+    .ev::before,.ev::after{left:81px}
+    .ev .btn{grid-column:1/-1;margin-left:20px}
+    .ev-main{flex-direction:column;align-items:flex-start;gap:12px}
+    section{padding:100px 0}
+  }
+  @media (max-width:520px){ nav .word{font-size:1rem} .lang button{padding:.4em .6em} }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.sticker,.mega span i{opacity:1;transform:none}
+    .sticker{transform:rotate(8deg)}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap bar">
+    <a href="#top" class="word" aria-label="Where is the Perreo? inicio">Where is the <b>Perreo?</b></a>
+    <ul>
+      <li><a href="#fiesta" data-i18n="nav1">La fiesta</a></li>
+      <li><a href="#fechas" data-i18n="nav2">Fechas</a></li>
+      <li><a href="#lista" data-i18n="nav3">Lista</a></li>
+    </ul>
+    <div class="navr">
+      <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+      <button type="button" class="btn btn-pink gl-open hide-sm" data-i18n="gl">Guestlist</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="sticker"><img src="assets/logo-sticker.webp" alt="Where is the Perreo? — logo"></div>
+    <div class="top"><span>Ámsterdam</span><span>Reggaeton · Dembow · Old school</span><span>+18</span></div>
+    <h1 class="mega" aria-label="Where is the Perreo?">
+      <span><i>Where</i></span>
+      <span><i class="out">is the</i></span>
+      <span><i>Perreo?</i></span>
+    </h1>
+    <div class="row">
+      <p class="sub" data-i18n="sub">Reggaeton de siempre, dembow y perreo hasta que cierren.</p>
+      <div class="cta">
+        <a href="#fechas" class="btn btn-ink" data-i18n="cta1">Próxima fiesta <span class="arr">→</span></a>
+        <button type="button" class="btn btn-line gl-open" data-i18n="cta2">Entrar en la lista</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tape" aria-hidden="true">
+  <div class="track">
+    <span>Perreo</span><span>Dembow</span><span>Clásicos</span><span>Old school</span><span>Hasta abajo</span><span>Where is the perreo?</span>
+    <span>Perreo</span><span>Dembow</span><span>Clásicos</span><span>Old school</span><span>Hasta abajo</span><span>Where is the perreo?</span>
+  </div>
+</div>
+
+<section id="fiesta" class="dark">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <p class="tag reveal" data-i18n="l1">La fiesta</p>
+        <h2 class="reveal" style="--d:.1s" data-i18n="h1">¿Dónde está <em>el perreo?</em></h2>
+        <p class="lead reveal" style="--d:.2s" data-i18n="p1">Ya no hace falta preguntarlo.</p>
+      </div>
+      <img class="round reveal" style="--d:.2s" src="assets/logo-circulo.webp" alt="" loading="lazy">
+    </div>
+    <div class="pillars">
+      <div class="pill reveal"><span class="n">01</span><div><b data-i18n="c1t">Clásicos</b><p data-i18n="c1"></p></div></div>
+      <div class="pill reveal" style="--d:.12s"><span class="n">02</span><div><b data-i18n="c2t">Ambiente</b><p data-i18n="c2"></p></div></div>
+      <div class="pill reveal" style="--d:.24s"><span class="n">03</span><div><b data-i18n="c3t">Hasta cerrar</b><p data-i18n="c3"></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="fechas" class="on-pink">
+  <div class="wrap">
+    <p class="tag reveal" data-i18n="l2">Agenda</p>
+    <h2 class="reveal" style="--d:.1s" data-i18n="h2">Próximas <em>fechas</em></h2>
+    <div class="events" id="events"></div>
+  </div>
+</section>
+
+<section id="lista" class="join dark">
+  <div class="wrap">
+    <p class="tag reveal" data-i18n="l3">Lista gratis</p>
+    <h2 class="reveal" style="--d:.1s" data-i18n="h3">Que no te lo <em>cuenten</em></h2>
+    <p class="lead reveal" style="--d:.2s" data-i18n="p3"></p>
+    <div class="cta reveal" style="--d:.3s;justify-content:center">
+      <button type="button" class="btn btn-pink gl-open" data-i18n="join">Apuntarme a la guestlist <span class="arr">→</span></button>
+      <a href="#" class="btn btn-line" data-link="instagram">Instagram</a>
+    </div>
+    <div class="rules reveal" style="--d:.4s" data-i18n="rules"></div>
+  </div>
+</section>
+
+<button type="button" class="gl-fab gl-open" data-i18n="gl">Guestlist</button>
+
+<dialog id="gl" aria-labelledby="gl-t">
+  <form id="gl-form" method="dialog">
+    <button type="button" class="gl-x" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+    <p class="label" data-i18n="glk">Lista gratis</p>
+    <h3 id="gl-t" data-i18n="glt">Apúntate a la guestlist</h3>
+    <label><span data-i18n="f1">Nombre y apellido</span><input name="nombre" required autocomplete="name"></label>
+    <div class="two">
+      <label><span data-i18n="f2">Personas</span><select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+      <label><span data-i18n="f3">Fecha</span><select name="fecha" id="gl-fecha"></select></label>
+    </div>
+    <label><span data-i18n="f4">Teléfono o Instagram</span><input name="contacto" required></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button class="btn" type="submit" data-i18n="send">Apuntarme <span class="arr">→</span></button>
+    <p class="gl-ok" role="status" aria-live="polite"></p>
+    <p class="gl-note" data-i18n="note"></p>
+  </form>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Where is<br>the perreo?</div>
+    <div class="row">
+      <span>© <span id="y"></span> Where is the Perreo?</span>
+      <div class="social">
+        <a href="#" data-link="instagram">Instagram</a>
+        <a href="#" data-link="tiktok">TikTok</a>
+        <a href="#" data-link="whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ====== EDITA AQUÍ ======
+   Enlaces y fechas. Si EVENTS está vacío, sale el bloque "Nueva fecha muy pronto".
+   Ejemplo de fecha:
+   { dia:"31", mes:"Oct", titulo:"Halloween Edition", lugar:"Sala X · Ciudad", hora:"00:00 – 06:00", entradas:"https://..." }
+*/
+const LINKS = { instagram: "", tiktok: "", whatsapp: "" };
+/* Guestlist: número de WhatsApp que recibe las solicitudes (con prefijo, sin + ni espacios, ej. "31612345678").
+   Si prefieres Fourvenues u otra web, pon su enlace en GUESTLIST_URL y el botón irá directo allí. */
+const GUESTLIST_WHATSAPP = "";
+const GUESTLIST_URL = "";
+/* Base de datos: URL de la Aplicación web de Google Apps Script (termina en /exec). Si está vacía, se usa WhatsApp. */
+const GUESTLIST_API = "";
+const EVENTS = [
+  { dia:"18", mes:{es:"Dic · Vie",en:"Dec · Fri"}, img:"assets/dale-18dic.webp",
+    titulo:"Dale Reggaeton · Full Perreo Edition",
+    lugar:{es:"Club Royal · Rembrandtplein 44 · Ámsterdam",en:"Club Royal · Rembrandtplein 44 · Amsterdam"},
+    hora:"Casanova · Diego Alviarez", entradas:"https://site.fourvenues.com/es/dale-reggaeton" },
+  { dia:"19", mes:{es:"Dic · Sáb",en:"Dec · Sat"}, img:"assets/baileton.webp",
+    titulo:"Tardeo Baileton",
+    lugar:{es:"Leidseplein 19 · Ámsterdam · Baile funk, reggaeton y latin house",en:"Leidseplein 19 · Amsterdam · Baile funk, reggaeton & latin house"},
+    hora:"18:00 – 23:00", entradas:"https://dalereggaeton.com" }
+];
+/* ======================== */
+
+document.getElementById("y").textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+});
+
+const T = {
+  es: {
+    nav1:"La fiesta", nav2:"Fechas", nav3:"Lista", tickets:"Entradas",
+    sub:"Reggaeton de siempre, dembow y perreo hasta que cierren.",
+    cta1:'Próxima fiesta <span class="arr">→</span>', cta2:"Entrar en la lista",
+    l1:"La fiesta", h1:"¿Dónde está <em>el perreo?</em>",
+    p1:"Ya no hace falta preguntarlo. Una noche entera de reggaeton, con los temas que todo el mundo se sabe y los que llevan años sin sonar, en una pista que no se vacía.",
+    c1t:"Clásicos", c1:"Del perreo de los 2000 a los temas de ahora. Si lo cantaste a gritos alguna vez, va a sonar.",
+    c2t:"Ambiente", c2:"Luz rosa, humo y una pista hecha para bailar pegados. Ven con ganas, no con prisa.",
+    c3t:"Hasta cerrar", c3:"Sin bajones a mitad de noche: el último tema suena tan fuerte como el primero.",
+    l2:"Agenda", h2:"Próximas <em>fechas</em>",
+    l3:"Lista gratis", h3:"Que no te lo <em>cuenten</em>",
+    p3:"Apúntate y te avisamos antes que a nadie: fechas nuevas, lista gratis y entradas al mejor precio.",
+    join:'Apuntarme a la guestlist <span class="arr">→</span>',
+    rules:"<span>+18 con DNI</span><span>Dress code: ven a brillar</span><span>Respeto en la pista</span>",
+    soonT:"Nueva fecha muy pronto", soonP:"Estamos cerrando la próxima. Entra en la lista y te llega antes que a nadie.",
+    soonB:"Avisadme", evB:"Entradas",
+    gl:"Guestlist", glk:"Lista gratis", glt:"Apúntate a la guestlist", f1:"Nombre y apellido", f2:"Personas", f3:"Fecha", f4:"Teléfono o Instagram",
+    send:'Apuntarme <span class="arr">→</span>', sending:"Enviando…", err:"No se ha podido guardar. Prueba otra vez o escríbenos por WhatsApp.", okdb:"¡Estás en la lista! Di tu nombre en la puerta.", note:"+18 con DNI. La lista cierra a la hora indicada en cada fecha.",
+    next:"Próxima fecha", ok:"¡Listo! Termina de enviar el mensaje en WhatsApp y te confirmamos.", msg:"Hola! Quiero apuntarme a la guestlist de Where is the Perreo?",
+    title:"Where is the Perreo? · Fiesta de reggaeton"
+  },
+  en: {
+    nav1:"The party", nav2:"Dates", nav3:"Guestlist", tickets:"Tickets",
+    sub:"Classic reggaeton, dembow and perreo until closing time.",
+    cta1:'Next party <span class="arr">→</span>', cta2:"Join the guestlist",
+    l1:"The party", h1:"Where is <em>the perreo?</em>",
+    p1:"No need to ask anymore. A whole night of reggaeton: the songs everyone knows, the ones you haven't heard in years, and a dance floor that never empties.",
+    c1t:"Classics", c1:"From 2000s perreo to today's hits. If you've ever screamed it word for word, it's getting played.",
+    c2t:"The vibe", c2:"Pink lights, smoke and a floor made for dancing close. Come ready, not in a rush.",
+    c3t:"Till close", c3:"No mid-night slump: the last song hits as hard as the first.",
+    l2:"Line-up", h2:"Upcoming <em>dates</em>",
+    l3:"Free guestlist", h3:"Don't hear about it <em>second-hand</em>",
+    p3:"Sign up and you'll hear first: new dates, free guestlist and tickets at the best price.",
+    join:'Join the guestlist <span class="arr">→</span>',
+    rules:"<span>18+ with ID</span><span>Dress code: come to shine</span><span>Respect on the floor</span>",
+    soonT:"New date coming soon", soonP:"We're locking in the next one. Join the list and you'll know first.",
+    soonB:"Notify me", evB:"Tickets",
+    gl:"Guestlist", glk:"Free guestlist", glt:"Get on the guestlist", f1:"Full name", f2:"Guests", f3:"Date", f4:"Phone or Instagram",
+    send:'Sign me up <span class="arr">→</span>', sending:"Sending…", err:"Couldn't save it. Try again or message us on WhatsApp.", okdb:"You're on the list! Just give your name at the door.", note:"18+ with ID. The list closes at the time shown for each date.",
+    next:"Next date", ok:"Done! Finish sending the message in WhatsApp and we\u2019ll confirm.", msg:"Hi! I'd like to join the Where is the Perreo? guestlist",
+    title:"Where is the Perreo? · Reggaeton party"
+  }
+};
+
+const L = v => (v && typeof v === "object") ? (v[document.documentElement.lang] || v.es) : (v || "");
+const box = document.getElementById("events");
+function renderEvents(t) {
+  box.innerHTML = EVENTS.length
+    ? EVENTS.map((e, i) => `
+      <article class="ev reveal in" style="--d:${i * .08}s">
+        <div class="d"><big>${L(e.dia)}</big>${L(e.mes)}</div>
+        <div class="ev-main">${e.img ? `<img class="ev-img${e.logo ? " is-logo" : ""}" src="${e.img}" alt="" loading="lazy">` : ""}
+          <div><h3>${L(e.titulo)}</h3><p>${L(e.lugar)}</p><p class="ev-h">${L(e.hora)}</p></div></div>
+        <a class="btn btn-pink" href="${e.entradas}" target="_blank" rel="noopener">${t.evB} <span class="arr">→</span></a>
+      </article>`).join("")
+    : `<div class="soon reveal in"><div><h3>${t.soonT}</h3><p>${t.soonP}</p></div>
+        <a href="#lista" class="btn btn-ghost gl-open">${t.soonB} <span class="arr">→</span></a></div>`;
+}
+function setLang(l) {
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.title = t.title;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  renderEvents(t);
+  fillDates(t);
+  try { localStorage.setItem("witp-lang", l); } catch (e) {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const gl = document.getElementById("gl");
+function fillDates(t) {
+  const sel = document.getElementById("gl-fecha");
+  sel.innerHTML = EVENTS.length
+    ? EVENTS.map(e => `<option>${L(e.dia)} ${L(e.mes)} · ${L(e.titulo)}</option>`).join("")
+    : `<option>${t.next}</option>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".gl-open"); if (!b) return;
+  e.preventDefault();
+  if (GUESTLIST_URL) { window.open(GUESTLIST_URL, "_blank", "noopener"); return; }
+  gl.classList.remove("sent");
+  gl.showModal();
+  if (window.__lenis) window.__lenis.stop();
+});
+gl.addEventListener("close", () => { if (window.__lenis) window.__lenis.start(); });
+gl.querySelector(".gl-x").addEventListener("click", () => gl.close());
+gl.addEventListener("click", e => { if (e.target === gl) gl.close(); });
+document.getElementById("gl-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, f = new FormData(form), t = T[document.documentElement.lang] || T.es;
+  const ok = gl.querySelector(".gl-ok"), btn = form.querySelector('[type="submit"]');
+  const data = Object.fromEntries(f); data.lang = document.documentElement.lang;
+  const show = (msg, bad) => { ok.textContent = msg; ok.classList.toggle("err", !!bad); gl.classList.add("sent"); };
+  if (!GUESTLIST_API) {
+    const txt = `${t.msg}\n\n${t.f1}: ${data.nombre}\n${t.f2}: ${data.personas}\n${t.f3}: ${data.fecha}\n${t.f4}: ${data.contacto}`;
+    window.open("https://wa.me/" + GUESTLIST_WHATSAPP + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    form.reset(); show(t.ok); return;
+  }
+  btn.disabled = true; btn.textContent = t.sending;
+  try {
+    const r = await fetch(GUESTLIST_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    form.reset(); show(t.okdb);
+  } catch (err) {
+    show(t.err, true);
+  } finally {
+    btn.disabled = false; btn.innerHTML = t.send;
+  }
+});
+const fab = document.querySelector(".gl-fab");
+addEventListener("scroll", () => fab.classList.toggle("show", scrollY > innerHeight * .6), { passive: true });
+
+const saved = (() => { try { return localStorage.getItem("witp-lang"); } catch (e) { return null; } })();
+const qs = new URLSearchParams(location.search).get("lang");
+setLang(T[qs] ? qs : T[saved] ? saved : (navigator.language || "es").startsWith("es") ? "es" : "en");
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lenis;
+if (window.Lenis && !reduce) {
+  lenis = window.__lenis = new Lenis({ duration: 1.25, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+  (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+} else {
+  document.documentElement.style.scrollBehavior = "smooth";
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const id = a.getAttribute("href");
+  if (id.length < 2 || !lenis) return;
+  e.preventDefault();
+  lenis.scrollTo(id, { offset: -70 });
+}));
+
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .12, rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
