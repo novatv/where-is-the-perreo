@@ -66,7 +66,7 @@
   .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:4vh;flex-wrap:wrap}
   .hero .sub{max-width:420px;font-size:1.15rem;font-weight:500}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .sticker{position:absolute;right:5vw;top:15vh;width:min(330px,34vw);background:var(--ink);border-radius:28px;padding:18px;transform:rotate(8deg);box-shadow:0 24px 50px rgba(11,7,9,.35);opacity:0;animation:slap .9s var(--ease) .5s forwards}
+  .sticker{position:absolute;right:5vw;top:15vh;transition:transform .8s var(--ease);width:min(330px,34vw);background:var(--ink);border-radius:28px;padding:18px;transform:rotate(8deg);box-shadow:0 24px 50px rgba(11,7,9,.35);opacity:0;animation:slap .9s var(--ease) .5s forwards}
   .sticker img{border-radius:16px}
   @keyframes slap{from{opacity:0;transform:rotate(24deg) scale(1.3)}to{opacity:1;transform:rotate(8deg)}}
 
@@ -87,6 +87,20 @@
   .mega span:nth-child(3) i{color:var(--pink)}
   .lead{max-width:560px;font-size:1.15rem;opacity:.82}
 
+  /* CUENTA ATRÁS */
+  .count{background:var(--pink);color:var(--ink);padding:110px 0 120px;overflow:hidden}
+  .cd-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:18px}
+  .cd-name{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.4rem,3vw,2.4rem);margin:0;line-height:1}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0 40px}
+  .cd div{display:flex;flex-direction:column;align-items:flex-start;padding-right:10px}
+  .cd div+div{border-left:2px solid var(--ink);padding-left:clamp(12px,2vw,28px)}
+  .cd b{font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,15vw,15rem);line-height:.85;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .cd b.tick{animation:tick .5s var(--ease)}
+  @keyframes tick{from{transform:translateY(-10%);opacity:.35}to{transform:none;opacity:1}}
+  .cd span{font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+  .cd-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .count .btn-line{color:var(--ink)}
+  @media (max-width:600px){.cd{grid-template-columns:repeat(2,1fr);row-gap:26px}.cd div:nth-child(3){border-left:0;padding-left:0}}
   /* LA FIESTA */
   #fiesta{padding-top:170px;margin-top:-40px}
   .about{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:end}
@@ -231,6 +245,19 @@
   </div>
 </div>
 
+<section class="count" aria-labelledby="cd-t">
+  <div class="wrap">
+    <div class="cd-head"><span class="tag" data-i18n="cdk">Cuenta atrás</span><h2 id="cd-t" class="cd-name"></h2></div>
+    <div class="cd" role="timer" aria-live="off">
+      <div><b id="cd-d">00</b><span data-i18n="cdd">Días</span></div>
+      <div><b id="cd-h">00</b><span data-i18n="cdh">Horas</span></div>
+      <div><b id="cd-m">00</b><span data-i18n="cdm">Min</span></div>
+      <div><b id="cd-s">00</b><span data-i18n="cds">Seg</span></div>
+    </div>
+    <div class="cd-cta"><a href="#fechas" class="btn btn-ink" data-i18n="cdb">Ver la fecha <span class="arr">→</span></a><button type="button" class="btn btn-line gl-open" data-i18n="gl">Guestlist</button></div>
+  </div>
+</section>
+
 <section id="fiesta" class="dark">
   <div class="wrap">
     <div class="about">
@@ -319,11 +346,11 @@ const GUESTLIST_URL = "";
 /* Base de datos: URL de la Aplicación web de Google Apps Script (termina en /exec). Si está vacía, se usa WhatsApp. */
 const GUESTLIST_API = "";
 const EVENTS = [
-  { dia:"18", mes:{es:"Dic · Vie",en:"Dec · Fri"}, img:"assets/dale-18dic.webp",
+  { dia:"18", mes:{es:"Dic · Vie",en:"Dec · Fri"}, inicio:"2026-12-18T00:00:00+01:00", img:"assets/dale-18dic.webp",
     titulo:"Dale Reggaeton · Full Perreo Edition",
     lugar:{es:"Club Royal · Rembrandtplein 44 · Ámsterdam",en:"Club Royal · Rembrandtplein 44 · Amsterdam"},
     hora:"Casanova · Diego Alviarez", entradas:"https://site.fourvenues.com/es/dale-reggaeton" },
-  { dia:"19", mes:{es:"Dic · Sáb",en:"Dec · Sat"}, img:"assets/baileton.webp",
+  { dia:"19", mes:{es:"Dic · Sáb",en:"Dec · Sat"}, inicio:"2026-12-19T18:00:00+01:00", img:"assets/baileton.webp",
     titulo:"Tardeo Baileton",
     lugar:{es:"Leidseplein 19 · Ámsterdam · Baile funk, reggaeton y latin house",en:"Leidseplein 19 · Amsterdam · Baile funk, reggaeton & latin house"},
     hora:"18:00 – 23:00", entradas:"https://dalereggaeton.com" }
@@ -356,6 +383,7 @@ const T = {
     soonB:"Avisadme", evB:"Entradas",
     gl:"Guestlist", glk:"Lista gratis", glt:"Apúntate a la guestlist", f1:"Nombre y apellido", f2:"Personas", f3:"Fecha", f4:"Teléfono o Instagram",
     send:'Apuntarme <span class="arr">→</span>', sending:"Enviando…", err:"No se ha podido guardar. Prueba otra vez o escríbenos por WhatsApp.", okdb:"¡Estás en la lista! Di tu nombre en la puerta.", note:"+18 con DNI. La lista cierra a la hora indicada en cada fecha.",
+    cdk:"Cuenta atrás", cdd:"Días", cdh:"Horas", cdm:"Min", cds:"Seg", cdb:'Ver la fecha <span class="arr">→</span>', cdfor:"Para", cdnow:"¡Es hoy!",
     next:"Próxima fecha", ok:"¡Listo! Termina de enviar el mensaje en WhatsApp y te confirmamos.", msg:"Hola! Quiero apuntarme a la guestlist de Where is the Perreo?",
     title:"Where is the Perreo? · Fiesta de reggaeton"
   },
@@ -377,6 +405,7 @@ const T = {
     soonB:"Notify me", evB:"Tickets",
     gl:"Guestlist", glk:"Free guestlist", glt:"Get on the guestlist", f1:"Full name", f2:"Guests", f3:"Date", f4:"Phone or Instagram",
     send:'Sign me up <span class="arr">→</span>', sending:"Sending…", err:"Couldn't save it. Try again or message us on WhatsApp.", okdb:"You're on the list! Just give your name at the door.", note:"18+ with ID. The list closes at the time shown for each date.",
+    cdk:"Countdown", cdd:"Days", cdh:"Hours", cdm:"Min", cds:"Sec", cdb:'See the date <span class="arr">→</span>', cdfor:"Until", cdnow:"It\u2019s tonight!",
     next:"Next date", ok:"Done! Finish sending the message in WhatsApp and we\u2019ll confirm.", msg:"Hi! I'd like to join the Where is the Perreo? guestlist",
     title:"Where is the Perreo? · Reggaeton party"
   }
@@ -404,10 +433,40 @@ function setLang(l) {
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   renderEvents(t);
   fillDates(t);
+  tickCount(true);
   try { localStorage.setItem("witp-lang", l); } catch (e) {}
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 const gl = document.getElementById("gl");
+/* Cuenta atrás a la próxima fecha con "inicio" */
+const pad = n => String(n).padStart(2, "0");
+let lastCd = {};
+function tickCount(force) {
+  const t = T[document.documentElement.lang] || T.es, now = Date.now();
+  const next = EVENTS.filter(e => e.inicio && new Date(e.inicio).getTime() + 6 * 3600e3 > now)
+                     .sort((a, b) => new Date(a.inicio) - new Date(b.inicio))[0];
+  const sec = document.querySelector(".count");
+  if (!next) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const diff = Math.max(0, new Date(next.inicio).getTime() - now);
+  document.querySelector(".cd-name").textContent = diff ? `${t.cdfor} ${L(next.titulo)} · ${L(next.dia)} ${L(next.mes)}` : t.cdnow;
+  const v = { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60 };
+  for (const k in v) {
+    const el = document.getElementById("cd-" + k), txt = pad(v[k]);
+    if (force || lastCd[k] !== txt) { el.textContent = txt; el.classList.remove("tick"); void el.offsetWidth; if (!force) el.classList.add("tick"); }
+  }
+  lastCd = Object.fromEntries(Object.entries(v).map(([k, n]) => [k, pad(n)]));
+}
+setInterval(tickCount, 1000);
+/* Pegatina que sigue al ratón */
+const stk = document.querySelector(".sticker");
+if (stk && matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  stk.addEventListener("animationend", () => { stk.style.opacity = 1; stk.style.transform = stk.style.transform || "rotate(8deg)"; stk.style.animation = "none"; });
+  addEventListener("pointermove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    stk.style.transform = `rotate(${8 + x * 10}deg) translate(${x * 24}px, ${y * 18}px)`;
+  }, { passive: true });
+}
 function fillDates(t) {
   const sel = document.getElementById("gl-fecha");
   sel.innerHTML = EVENTS.length
