@@ -386,6 +386,7 @@ const T = {
     soonT:"Nueva fecha muy pronto", soonP:"Estamos cerrando la próxima. Entra en la lista y te llega antes que a nadie.",
     soonB:"Avisadme", evB:"Entradas",
     gl:"Guestlist", glk:"Lista gratis", glt:"Apúntate a la guestlist", f1:"Nombre y apellido", f2:"Personas", f3:"Fecha", f4:"Teléfono o Instagram",
+    okwait:"Solicitud enviada. Cuando te aprobemos, tu QR sale aquí:", mycode:"Ver mi código", no:{repetido:"Ese contacto ya está apuntado. Si has perdido tu código, escríbenos.", completa:"La lista está completa. Todavía puedes comprar entrada.", cerrada:"La lista está cerrada. Todavía puedes comprar entrada."},
     send:'Apuntarme <span class="arr">→</span>', sending:"Enviando…", err:"No se ha podido guardar. Prueba otra vez en un momento.", okdb:"¡Estás en la lista! Haz una captura de este código y enséñalo en la puerta.", okname:"¡Estás en la lista! Di tu nombre en la puerta.", note:"+18 con DNI. La lista cierra a la hora indicada en cada fecha.",
     cdk:"Cuenta atrás", cdd:"Días", cdh:"Horas", cdm:"Min", cds:"Seg", cdb:'Ver la fecha <span class="arr">→</span>', cdfor:"Para", cdnow:"¡Es hoy!",
     next:"Próxima fecha", ok:"¡Listo! Termina de enviar el mensaje en WhatsApp y te confirmamos.", msg:"Hola! Quiero apuntarme a la guestlist de Where is the Perreo?",
@@ -410,6 +411,7 @@ const T = {
     gl:"Guestlist", glk:"Free guestlist", glt:"Get on the guestlist", f1:"Full name", f2:"Guests", f3:"Date", f4:"Phone or Instagram",
     send:'Sign me up <span class="arr">→</span>', sending:"Sending…", err:"Couldn't save it. Try again in a moment.", okdb:"You're on the list! Take a screenshot of this code and show it at the door.", okname:"You're on the list! Just give your name at the door.", note:"18+ with ID. The list closes at the time shown for each date.",
     cdk:"Countdown", cdd:"Days", cdh:"Hours", cdm:"Min", cds:"Sec", cdb:'See the date <span class="arr">→</span>', cdfor:"Until", cdnow:"It\u2019s tonight!",
+    okwait:"Request sent. Once you are approved, your QR shows up here:", mycode:"See my code", no:{repetido:"That contact is already signed up. If you lost your code, message us.", completa:"The list is full. You can still buy a ticket.", cerrada:"The list is closed. You can still buy a ticket."},
     next:"Next date", ok:"Done! Finish sending the message in WhatsApp and we\u2019ll confirm.", msg:"Hi! I'd like to join the Where is the Perreo? guestlist",
     title:"Where is the Perreo? · Reggaeton party"
   }
@@ -503,8 +505,10 @@ document.getElementById("gl-form").addEventListener("submit", async e => {
   try {
     const r = await fetch(GUESTLIST_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ event: data.fecha, name: data.nombre, people: parseInt(data.personas, 10), contact: data.contacto, web: data.website }) });
     const j = await r.json();
-    if (!j.ok) throw new Error(j.error);
-    form.reset(); show(t.okdb);
+    if (!j.ok) { if (t.no[j.error]) { show(t.no[j.error], true); return; } throw new Error(j.error); }
+    form.reset();
+    if (j.pending) { show(t.okwait); const a = document.createElement("a"); a.href = "https://novatv.github.io/eventos/#t=" + j.ref; a.target = "_blank"; a.rel = "noopener"; a.textContent = t.mycode; a.style.cssText = "display:block;margin-top:8px;color:inherit;font-weight:700"; ok.append(a); return; }
+    show(t.okdb);
     if (j.code && window.qrcode) { const q = qrcode(0, "M"); q.addData("DR-" + j.code); q.make(); const im = document.getElementById("gl-qr"); im.src = q.createDataURL(8, 32); im.alt = "QR " + data.nombre; im.hidden = false; im.scrollIntoView({ block: "nearest" }); } else show(t.okname);
   } catch (err) {
     show(t.err, true);
