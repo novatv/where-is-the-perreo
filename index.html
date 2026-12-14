@@ -169,6 +169,8 @@
   .gl-ok{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--white);font-weight:500;font-size:.92rem;text-align:center}
   .gl-ok.err{background:#b3261e}
   dialog.sent .gl-ok{display:block}
+  .gl-qr{display:block;width:100%;max-width:260px;margin:14px auto 0;border-radius:12px}
+  .gl-qr[hidden]{display:none}
   .gl-note{font-size:.76rem;opacity:.65;margin-top:14px;text-align:center}
 
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
@@ -313,6 +315,7 @@
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button class="btn" type="submit" data-i18n="send">Apuntarme <span class="arr">→</span></button>
     <p class="gl-ok" role="status" aria-live="polite"></p>
+    <img class="gl-qr" id="gl-qr" alt="" hidden>
     <p class="gl-note" data-i18n="note"></p>
   </form>
 </dialog>
@@ -331,6 +334,7 @@
   </div>
 </footer>
 
+<script src="assets/qrcode.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 /* ====== EDITA AQUÍ ======
@@ -344,16 +348,16 @@ const LINKS = { instagram: "", tiktok: "", whatsapp: "" };
 const GUESTLIST_WHATSAPP = "";
 const GUESTLIST_URL = "";
 /* Base de datos: URL de la Aplicación web de Google Apps Script (termina en /exec). Si está vacía, se usa WhatsApp. */
-const GUESTLIST_API = "";
+const GUESTLIST_API = "https://script.google.com/macros/s/AKfycbxdINsl_jki9W-S4Poqc4QwKYZePbRM4VitIfh5ojUYjz_Jb1cX12OHZ9Lg0VIiARRqLQ/exec";
 const EVENTS = [
-  { dia:"18", mes:{es:"Dic · Vie",en:"Dec · Fri"}, inicio:"2026-12-18T00:00:00+01:00", img:"assets/dale-18dic.webp",
+  { dia:"18", mes:{es:"Dic · Vie",en:"Dec · Fri"}, lista:"2026-12-18 Club Royal", inicio:"2026-12-18T23:00:00+01:00", img:"assets/dale-18dic.webp",
     titulo:"Dale Reggaeton · Full Perreo Edition",
     lugar:{es:"Club Royal · Rembrandtplein 44 · Ámsterdam",en:"Club Royal · Rembrandtplein 44 · Amsterdam"},
-    hora:"Casanova · Diego Alviarez", entradas:"https://site.fourvenues.com/es/dale-reggaeton" },
-  { dia:"19", mes:{es:"Dic · Sáb",en:"Dec · Sat"}, inicio:"2026-12-19T18:00:00+01:00", img:"assets/baileton.webp",
+    hora:"23:00 – 04:00 · Casanova, Diego Alviarez, Caribbean Jay", entradas:"https://es.ra.co/events/2600173" },
+  { dia:"19", mes:{es:"Dic · Sáb",en:"Dec · Sat"}, lista:"2026-12-19 Baileton", inicio:"2026-12-19T18:00:00+01:00", img:"assets/baileton.webp",
     titulo:"Tardeo Baileton",
     lugar:{es:"Leidseplein 19 · Ámsterdam · Baile funk, reggaeton y latin house",en:"Leidseplein 19 · Amsterdam · Baile funk, reggaeton & latin house"},
-    hora:"18:00 – 23:00", entradas:"https://dalereggaeton.com" }
+    hora:"18:00 – 23:00", entradas:"https://site.fourvenues.com/es/dale-reggaeton/events/D3NM" }
 ];
 /* ======================== */
 
@@ -382,7 +386,7 @@ const T = {
     soonT:"Nueva fecha muy pronto", soonP:"Estamos cerrando la próxima. Entra en la lista y te llega antes que a nadie.",
     soonB:"Avisadme", evB:"Entradas",
     gl:"Guestlist", glk:"Lista gratis", glt:"Apúntate a la guestlist", f1:"Nombre y apellido", f2:"Personas", f3:"Fecha", f4:"Teléfono o Instagram",
-    send:'Apuntarme <span class="arr">→</span>', sending:"Enviando…", err:"No se ha podido guardar. Prueba otra vez o escríbenos por WhatsApp.", okdb:"¡Estás en la lista! Di tu nombre en la puerta.", note:"+18 con DNI. La lista cierra a la hora indicada en cada fecha.",
+    send:'Apuntarme <span class="arr">→</span>', sending:"Enviando…", err:"No se ha podido guardar. Prueba otra vez en un momento.", okdb:"¡Estás en la lista! Haz una captura de este código y enséñalo en la puerta.", okname:"¡Estás en la lista! Di tu nombre en la puerta.", note:"+18 con DNI. La lista cierra a la hora indicada en cada fecha.",
     cdk:"Cuenta atrás", cdd:"Días", cdh:"Horas", cdm:"Min", cds:"Seg", cdb:'Ver la fecha <span class="arr">→</span>', cdfor:"Para", cdnow:"¡Es hoy!",
     next:"Próxima fecha", ok:"¡Listo! Termina de enviar el mensaje en WhatsApp y te confirmamos.", msg:"Hola! Quiero apuntarme a la guestlist de Where is the Perreo?",
     title:"Where is the Perreo? · Fiesta de reggaeton"
@@ -404,7 +408,7 @@ const T = {
     soonT:"New date coming soon", soonP:"We're locking in the next one. Join the list and you'll know first.",
     soonB:"Notify me", evB:"Tickets",
     gl:"Guestlist", glk:"Free guestlist", glt:"Get on the guestlist", f1:"Full name", f2:"Guests", f3:"Date", f4:"Phone or Instagram",
-    send:'Sign me up <span class="arr">→</span>', sending:"Sending…", err:"Couldn't save it. Try again or message us on WhatsApp.", okdb:"You're on the list! Just give your name at the door.", note:"18+ with ID. The list closes at the time shown for each date.",
+    send:'Sign me up <span class="arr">→</span>', sending:"Sending…", err:"Couldn't save it. Try again in a moment.", okdb:"You're on the list! Take a screenshot of this code and show it at the door.", okname:"You're on the list! Just give your name at the door.", note:"18+ with ID. The list closes at the time shown for each date.",
     cdk:"Countdown", cdd:"Days", cdh:"Hours", cdm:"Min", cds:"Sec", cdb:'See the date <span class="arr">→</span>', cdfor:"Until", cdnow:"It\u2019s tonight!",
     next:"Next date", ok:"Done! Finish sending the message in WhatsApp and we\u2019ll confirm.", msg:"Hi! I'd like to join the Where is the Perreo? guestlist",
     title:"Where is the Perreo? · Reggaeton party"
@@ -470,14 +474,14 @@ if (stk && matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)"
 function fillDates(t) {
   const sel = document.getElementById("gl-fecha");
   sel.innerHTML = EVENTS.length
-    ? EVENTS.map(e => `<option>${L(e.dia)} ${L(e.mes)} · ${L(e.titulo)}</option>`).join("")
+    ? EVENTS.map(e => `<option value="${e.lista || ""}">${L(e.dia)} ${L(e.mes)} · ${L(e.titulo)}</option>`).join("")
     : `<option>${t.next}</option>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest(".gl-open"); if (!b) return;
   e.preventDefault();
   if (GUESTLIST_URL) { window.open(GUESTLIST_URL, "_blank", "noopener"); return; }
-  gl.classList.remove("sent");
+  gl.classList.remove("sent"); document.getElementById("gl-qr").hidden = true;
   gl.showModal();
   if (window.__lenis) window.__lenis.stop();
 });
@@ -497,10 +501,11 @@ document.getElementById("gl-form").addEventListener("submit", async e => {
   }
   btn.disabled = true; btn.textContent = t.sending;
   try {
-    const r = await fetch(GUESTLIST_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    const r = await fetch(GUESTLIST_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ event: data.fecha, name: data.nombre, people: parseInt(data.personas, 10), contact: data.contacto, web: data.website }) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error);
     form.reset(); show(t.okdb);
+    if (j.code && window.qrcode) { const q = qrcode(0, "M"); q.addData("DR-" + j.code); q.make(); const im = document.getElementById("gl-qr"); im.src = q.createDataURL(8, 32); im.alt = "QR " + data.nombre; im.hidden = false; im.scrollIntoView({ block: "nearest" }); } else show(t.okname);
   } catch (err) {
     show(t.err, true);
   } finally {
