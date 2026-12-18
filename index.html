@@ -507,7 +507,7 @@ document.getElementById("gl-form").addEventListener("submit", async e => {
     const j = await r.json();
     if (!j.ok) { if (t.no[j.error]) { show(t.no[j.error], true); return; } throw new Error(j.error); }
     form.reset();
-    if (j.pending) { show(t.okwait); const a = document.createElement("a"); a.href = "https://novatv.github.io/eventos/#t=" + j.ref; a.target = "_blank"; a.rel = "noopener"; a.textContent = t.mycode; a.style.cssText = "display:block;margin-top:8px;color:inherit;font-weight:700"; ok.append(a); return; }
+    if (j.pending) { show(t.okwait); const a = document.createElement("a"); a.href = "https://fiestayperreo.nl/#t=" + j.ref; a.target = "_blank"; a.rel = "noopener"; a.textContent = t.mycode; a.style.cssText = "display:block;margin-top:8px;color:inherit;font-weight:700"; ok.append(a); return; }
     show(t.okdb);
     if (j.code && window.qrcode) { const q = qrcode(0, "M"); q.addData("DR-" + j.code); q.make(); const im = document.getElementById("gl-qr"); im.src = q.createDataURL(8, 32); im.alt = "QR " + data.nombre; im.hidden = false; im.scrollIntoView({ block: "nearest" }); } else show(t.okname);
   } catch (err) {
